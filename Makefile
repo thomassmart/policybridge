@@ -1,4 +1,4 @@
-.PHONY: all build test lint fmt clean container dev frontend sbom
+.PHONY: all build test lint fmt clean container container-run dev frontend sbom helm-lint helm-template helm-package
 
 VERSION ?= 0.1.0
 IMAGE ?= policybridge:latest
@@ -49,6 +49,18 @@ dev:
 
 sbom:
 	syft $(IMAGE) -o spdx-json=sbom.spdx.json 2>/dev/null || echo "Install syft for SBOM generation"
+
+HELM_CHART ?= charts/policybridge
+
+helm-lint:
+	helm lint $(HELM_CHART)
+
+helm-template:
+	helm template policybridge $(HELM_CHART)
+
+helm-package:
+	mkdir -p dist
+	helm package $(HELM_CHART) -d dist
 
 mod:
 	$(GO) mod tidy

@@ -1,0 +1,16 @@
+apiVersion: v2
+name: policybridge
+description: Web console for analysing NSX Distributed Firewall configuration and generating Kubernetes / OpenShift Virtualization network policies
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/thomassmart/policybridge
+keywords:
+  - nsx
+  - networkpolicy
+  - microsegmentation
+  - openshift-virtualization
+maintainers:
+  - name: Tom Smart
+sources:
+  - https://github.com/thomassmart/policybridge
